@@ -1,0 +1,117 @@
+# Suspicious Phrases Configuration for Persian Fake Review Detection
+# ====================================================================
+# This file contains patterns commonly found in fake Persian reviews.
+# Organized by category for better maintainability.
+
+version: "1.0"
+last_updated: "2025-09-25"
+description: "Persian suspicious phrases for fake review detection"
+
+# Phrases that suggest emotional exaggeration
+emotional_exaggeration:
+  positive:
+    - "واقعاااا"
+    - "بی نظیره" 
+    - "فوق العادست"
+    - "حرف اول و میزنه"
+    - "بهترین خریدی که میتونستم بکنم"
+    - "بی نظیره"
+    - "کیفیت ساختش فوق‌العاده است"
+    
+  negative:
+    - "متاسفانه عمر مفید این ماشین کم هست"
+    - "فاجعه هست"
+    - "اذیت می کنه"
+    - "فاجعه هست"
+    - "مایوس میکنه"
+    - "افتضاح هست"
+
+# Generic marketing language
+marketing_language:
+  - "شاید باورتون نشه"
+  - "باورنکردنی"
+  - "پیشنهاد ویژه بود"
+  - "مرسی دیجی کالا"
+  - "با تشکر از دیجی کالا"
+  - "پرسنل زحمتکش دیجی کالا"
+  - "توصیه میکنم عزیزان"
+  - "نسبت به قیمتش محصول با کیفیتی رو دریافت میکنید"
+  - "اورجینال بودن این عطر شک نکنین"
+  - "قیمت عالی ای داره"
+
+# Overly personal/detailed stories (common in fake reviews)  
+personal_stories:
+  - "طبق تجربه من و اطرافیانم"
+  - "واقعا نمی‌دونم این حرف از کجاش در میاره"
+  - "بچه داره ازدست میره"
+  - "زیاد اهل نظر گذاشتن نیستم ولی گفتم شاید برای بقیه سودمند باشه"
+  - "اولین تجربه گجت پوشیدنی بود"
+  - "متاسفانه بعد در موردش توی سایت های خارجی سرچ کردم"
+  - "این مدل رو خیلی ها خریدن"
+
+# Technical complaints that seem scripted
+technical_complaints:
+  - "ضعیفه برا بازی اذیت می کنه"
+  - "هنگ کنه"
+  - "قطع و وصل میشه"
+  - "گیر میکنه"
+  - "هیچیک از دکمه ها کار نمیکنه"
+  - "سرعت کپیش بالای صده"
+  - "همیشه بصورت ۲۴ ساعته روشنه"
+
+# Business/commercial focus
+business_focus:
+  - "لوازم یدکی بسیار گرون هست"
+  - "لوازمش تو بازار زیاد باشه"
+  - "خدمات پس از فروش این گوشی طولانی و پر هزینه است"
+  - "برخورد کارکنان مجموعه هم اصلا راضی کننده نیست"
+  - "انگار ارث پدرشون را از شما میخوان"
+  - "گارانتی هم تماس گرفتم گفتن طبیعیه"
+
+# Polite but suspicious closings
+suspicious_closings:
+  - "خیلی ممنون."
+  - "ببخشید طولانی شد"
+  - "متاسفانه"
+  - "خلاصه فروختمش"
+  - "در کل توصیه نمی کنم بگیرید"
+  - "امیدوارم گارانتی برام تعویض بکنه"
+
+# Product-specific suspicious phrases
+product_specific:
+  electronics:
+    - "این چاقو همه کاره یه جاهایی به کارتون میاد که خودتون هم فکرش رو نمی کنید"
+    - "نمای خوبی به میز تلویزیون داده"
+    - "ممکنه خش بیفته"
+    - "گلس بندازید"
+    - "بوی پلاستیک به طور کامل"
+    
+  general:
+    - "اگر کالایی ک میخرید اصل باشه"
+    - "فیک زیاد داره"
+    - "گزینه‌های بهتر"
+    - "تنها ضعفی که دیدم"
+    - "عدم وجود"
+    - "نبود"
+    - "ناقص"
+
+# Weight/scoring for different phrase categories
+phrase_weights:
+  emotional_exaggeration: 2.0
+  marketing_language: 1.5
+  personal_stories: 1.5
+  technical_complaints: 1.2
+  business_focus: 1.3
+  suspicious_closings: 0.8
+  product_specific: 1.0
+
+# Detection settings
+detection_settings:
+  # Threshold for classifying as fake
+  fake_threshold: 2.5
+  
+  # Minimum phrase length to consider
+  min_phrase_length: 3
+  
+  # Maximum repetition allowed before penalty
+  max_word_repetition_ratio: 0.3

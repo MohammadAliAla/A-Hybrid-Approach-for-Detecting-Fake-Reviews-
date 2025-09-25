@@ -1,0 +1,32 @@
+{
+  "result": [
+    {
+      "product_id": "sample_001",
+      "confirmed_at": "2024-01-15T10:30:00",
+      "comment": "این محصول واقعا عالیه و کیفیتش فوق العاده است. به همه پیشنهاد می‌کنم",
+      "source": "digikala_sample.json",
+      "collection_date": "2025-09-25T17:18:26.462968"
+    },
+    {
+      "product_id": "sample_001",
+      "confirmed_at": "2024-01-16T14:20:00",
+      "comment": "متاسفانه این کالا اصلا انتظاراتم رو برآورده نکرد و کیفیتش پایینه",
+      "source": "digikala_sample.json",
+      "collection_date": "2025-09-25T17:18:26.462968"
+    },
+    {
+      "product_id": "sample_002",
+      "confirmed_at": "2024-01-17T09:15:00",
+      "comment": "خرید خوبی بود، قیمت مناسب و کیفیت قابل قبول",
+      "source": "digikala_sample.json",
+      "collection_date": "2025-09-25T17:18:26.462968"
+    }
+  ],
+  "metadata": {
+    "total_reviews": 3,
+    "sources": {
+      "digikala_sample.json": 3
+    },
+    "collection_timestamp": "2025-09-25T17:18:26.504232"
+  }
+}
