@@ -4,7 +4,7 @@ A state-of-the-art machine learning system for detecting deceptive online conten
 
 ## 🎉 Latest Updates - Complete Deep Learning Pipeline
 
-**Version 2.0** introduces complete deep learning model training and explainability:
+**Version 1.0** introduces complete deep learning model training and explainability:
 - **🏆 99.62% Accuracy** achieved with hybrid CNN-BiLSTM architecture
 - **🧠 Hybrid Deep Learning Model** with multi-head attention mechanism
 - **🔬 Comprehensive Ablation Studies** analyzing component contributions
