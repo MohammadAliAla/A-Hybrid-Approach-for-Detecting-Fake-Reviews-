@@ -1,10 +1,10 @@
 # A Hybrid Ensemble Approach for Detecting Fake Reviews in Imbalanced Persian Data
 
-A state-of-the-art machine learning system for detecting fake reviews in Persian text using multi-model embeddings, comprehensive feature extraction, advanced NLP preprocessing, and hybrid CNN-BiLSTM architecture optimized for imbalanced datasets.
+A state-of-the-art machine learning system for detecting deceptive online content in Persian text using multi-model embeddings, comprehensive feature extraction, advanced NLP preprocessing, and hybrid CNN-BiLSTM architecture optimized for imbalanced datasets.
 
 ## 🚀 Latest Updates - Feature Extraction Revolution
 
-**Version 2.0** introduces revolutionary feature extraction capabilities:
+**Version 1.0** introduces revolutionary feature extraction capabilities:
 - **1,222 comprehensive features** combining traditional ML and deep learning approaches
 - **Multi-model embedding pipeline** with ParsBERT, Sentence Transformers, and FastText support
 - **25 advanced domain-specific features** for Persian fake review detection
@@ -544,10 +544,6 @@ pip install huggingface_hub[hf_xet]  # For faster model downloads
 
 ---
 
-## License
-
-This project is released under the MIT License, making it suitable for both academic research and commercial applications.
-
 ## Citation
 
 If you use this work in your research, please cite:
@@ -555,7 +551,7 @@ If you use this work in your research, please cite:
 ```bibtex
 @software{persian_fake_review_detection,
   title={A Hybrid Ensemble Approach for Detecting Fake Reviews in Imbalanced Persian Data},
-  author={Your Name},
+  author={Mohammad Ali Alaei Yeganeh},
   year={2025},
   version={2.0},
   url={https://github.com/your-username/A-Hybrid-Approach-for-Detecting-Fake-Reviews}
