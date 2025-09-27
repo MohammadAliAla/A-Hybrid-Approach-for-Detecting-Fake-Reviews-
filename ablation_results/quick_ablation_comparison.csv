@@ -1,0 +1,4 @@
+Model,Description,Input Dim,Parameters,Accuracy,F1-Score,Precision,Recall,AUC-ROC,Epochs,PU Learning
+Full Model,Full model with attention,1222,"692,610",0.9788,0.9788,0.9789,0.9788,0.9993,6,False
+No Sentiment,Without sentiment features,1000,"664,194",0.9808,0.9808,0.9810,0.9808,0.9993,6,False
+With Pu Learning,Full model with PU learning,1222,"692,610",0.9385,0.9382,0.9452,0.9385,0.9991,5,True
