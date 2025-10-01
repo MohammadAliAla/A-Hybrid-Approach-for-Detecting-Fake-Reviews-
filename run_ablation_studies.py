@@ -17,7 +17,7 @@ from sklearn.metrics import accuracy_score
 
 # Import our modules
 from hybrid_cnn_bilstm_model import HybridCNNBiLSTM, HybridModelTrainer
-from ablation_studies import HybridCNNBiLSTMNoAttention
+from ablation import HybridCNNBiLSTMNoAttention
 from train_production_model import load_production_data, handle_class_imbalance, PersianReviewDataset
 
 def run_quick_ablation():
