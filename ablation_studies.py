@@ -1,13 +1,11 @@
 """
 Ablation Studies for Persian Fake Review Detection
 ================================================
-Comprehensive ablation studies to understand the contribution of different components:
-1. Full model vs without attention
-2. Full model vs without sentiment features  
-3. Full model vs with PU learning
-4. Individual component contributions
+Comprehensive ablation studies to understand the contribution 
+of different components:
+Full model vs without attention / Full model vs without sentiment features /
+Full model vs with PU learning / Individual component contributions
 """
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -145,7 +143,8 @@ class SimpleCNNBiLSTM(nn.Module):
         self.num_classes = num_classes
         
         # Same architecture as full model but with reduced input dimension
-        # CNN Feature Extractor
+        # CNN Feature Extractor (needed for compatibility)
+        self.cnn_extractor = None  # Add this for compatibility
         self.cnn_layers = nn.ModuleList()
         for kernel_size in cnn_kernel_sizes:
             conv_layer = nn.Sequential(
@@ -363,7 +362,7 @@ class AblationStudyRunner:
                 'model_class': HybridCNNBiLSTMNoAttention,
                 'data_key': 'full',
                 'use_pu': False,
-                'config': {**base_config, 'input_dim': 1222}
+                'config': {'input_dim': 1222, 'cnn_filters': 128, 'cnn_kernel_sizes': [3, 4, 5, 6], 'lstm_hidden_dim': 256, 'lstm_num_layers': 2, 'dropout_rate': 0.3, 'num_classes': 2}
             },
             {
                 'name': 'no_sentiment',
