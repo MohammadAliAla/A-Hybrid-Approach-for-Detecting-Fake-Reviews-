@@ -1,26 +1,6 @@
-# Core data processing
-pandas>=1.3.0
-numpy>=1.21.0
-
-# Persian NLP
-hazm>=0.7.0
-nltk>=3.6
-
-# Web scraping (optional)
-requests>=2.25.0
-beautifulsoup4>=4.9.0
-
-# Data collection and processing
-python-dateutil>=2.8.0
-
-# Development and testing
-jupyter>=1.0.0
-pytest>=6.0.0
-
-# Optional: For future ML development
-scikit-learn>=1.0.0
-torch>=1.9.0
-transformers>=4.0.0
-
-# Utilities
-tqdm>=4.62.0
+# Reproducible CPU baseline, Python 3.11
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.6.0
+threadpoolctl==3.8.0
