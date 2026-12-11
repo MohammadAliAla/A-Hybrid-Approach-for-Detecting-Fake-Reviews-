@@ -80,10 +80,8 @@ class CombinedFeaturePipeline:
             }
             logger.info(f"✅ ParsBERT embeddings extracted: shape {parsbert_embeddings.shape}")
         except Exception as e:
-            logger.warning(f"⚠️ ParsBERT embedding extraction failed: {e}")
-            results['parsbert_embeddings'] = None
-            results['parsbert_metadata'] = {'error': str(e)}
-        
+            raise RuntimeError("ParsBERT embedding extraction failed") from e
+
         # Create combined feature matrix
         logger.info("🔄 Step 3: Feature Combination")
         combined_features = self.combine_all_features(
@@ -294,7 +292,7 @@ def main():
         return
     
     # Initialize combined pipeline
-    pipeline = CombinedFeaturePipeline(use_mock_embeddings=True)  # Use mock for demo
+    pipeline = CombinedFeaturePipeline(use_mock_embeddings=False)
     
     # Extract all features
     try:

@@ -416,3 +416,10 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Local experiment outputs and private adjudications
+/runs/
+/private-data/
+__pycache__/
+*.py[cod]
+.venv/

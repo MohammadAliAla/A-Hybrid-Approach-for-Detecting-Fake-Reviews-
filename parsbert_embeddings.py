@@ -201,65 +201,14 @@ class ParsBERTEmbedder:
             logger.error(f"❌ Failed to load embeddings: {e}")
             raise
 
-class MockParsBERTEmbedder:
-    """
-    Mock ParsBERT embedder for when transformers is not available.
-    Generates random embeddings for testing purposes.
-    """
-    
-    def __init__(self, embedding_dim: int = 768, **kwargs):
-        self.embedding_dim = embedding_dim
-        logger.warning("⚠️ Using mock ParsBERT embedder (transformers not available)")
-    
-    def extract_embeddings(self, df: pd.DataFrame, 
-                          text_column: str = 'cleaned_comment') -> np.ndarray:
-        """Generate random embeddings for testing."""
-        
-        if text_column not in df.columns:
-            raise ValueError(f"Text column '{text_column}' not found in DataFrame")
-        
-        num_samples = len(df)
-        
-        # Generate random embeddings (for testing only)
-        embeddings = np.random.randn(num_samples, self.embedding_dim).astype(np.float32)
-        
-        logger.warning(f"⚠️ Generated mock embeddings: shape {embeddings.shape}")
-        return embeddings
-    
-    def save_embeddings(self, embeddings: np.ndarray, filepath: str,
-                       metadata: Dict[str, Any] = None):
-        """Save mock embeddings."""
-        
-        embedding_data = {
-            'embeddings': embeddings,
-            'model_name': 'mock_parsbert',
-            'embedding_dim': embeddings.shape[1],
-            'num_samples': embeddings.shape[0],
-            'metadata': metadata or {},
-            'is_mock': True
-        }
-        
-        with open(filepath, 'wb') as f:
-            pickle.dump(embedding_data, f)
-        
-        logger.info(f"✅ Mock ParsBERT embeddings saved to {filepath}")
+def get_embedder(use_mock: bool = False, **kwargs) -> 'ParsBERTEmbedder':
+    """Fail visibly when a requested embedding cannot be computed."""
+    if use_mock:
+        raise ValueError("Random embeddings are no longer supported")
+    if not TRANSFORMERS_AVAILABLE:
+        raise ImportError("Install torch and transformers to extract ParsBERT embeddings")
+    return ParsBERTEmbedder(**kwargs)
 
-def get_embedder(use_mock: bool = None, **kwargs) -> 'ParsBERTEmbedder | MockParsBERTEmbedder':
-    """
-    Get appropriate embedder based on availability.
-    
-    Args:
-        use_mock: Force use of mock embedder
-        **kwargs: Arguments for embedder initialization
-        
-    Returns:
-        ParsBERTEmbedder or MockParsBERTEmbedder
-    """
-    
-    if use_mock or not TRANSFORMERS_AVAILABLE:
-        return MockParsBERTEmbedder(**kwargs)
-    else:
-        return ParsBERTEmbedder(**kwargs)
 
 def main():
     """Main function for standalone testing."""

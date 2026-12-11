@@ -254,23 +254,6 @@ class FastTextEmbedder(BaseEmbedder):
         """Return embedding dimension."""
         return self.vector_size
 
-class MockEmbedder(BaseEmbedder):
-    """Mock embedder for testing when models are not available."""
-    
-    def __init__(self, embedding_dim: int = 768, model_name: str = "mock"):
-        self.embedding_dim = embedding_dim
-        self.model_name = model_name
-        logger.warning(f"⚠️ Using mock embedder: {model_name}")
-    
-    def extract_embeddings(self, texts: List[str]) -> np.ndarray:
-        """Generate random embeddings."""
-        embeddings = np.random.randn(len(texts), self.embedding_dim).astype(np.float32)
-        logger.warning(f"⚠️ Generated mock {self.model_name} embeddings: {embeddings.shape}")
-        return embeddings
-    
-    def get_embedding_dim(self) -> int:
-        return self.embedding_dim
-
 class MultiModelEmbeddingPipeline:
     """
     Multi-model embedding pipeline that combines different embedding approaches
@@ -309,35 +292,17 @@ class MultiModelEmbeddingPipeline:
             
         logger.info("🔄 Initializing multi-model embedders...")
         
-        # ParsBERT variants
         if self.config['parsbert_base']['enabled']:
-            try:
-                self.embedders['parsbert_base'] = EnhancedParsBERTEmbedder('parsbert_base')
-            except:
-                logger.warning("ParsBERT base not available, using mock")
-                self.embedders['parsbert_base'] = MockEmbedder(768, "parsbert_base")
-        
-        # Sentence transformers
+            self.embedders['parsbert_base'] = EnhancedParsBERTEmbedder('parsbert_base')
         if self.config['sentence_transformer']['enabled']:
-            try:
-                self.embedders['sentence_transformer'] = SentenceTransformerEmbedder('multilingual')
-            except:
-                logger.warning("Sentence transformer not available, using mock")
-                self.embedders['sentence_transformer'] = MockEmbedder(384, "sentence_transformer")
-        
-        # FastText
-        if self.config['fasttext']['enabled'] and self.config['fasttext']['model_path']:
-            try:
-                self.embedders['fasttext'] = FastTextEmbedder(self.config['fasttext']['model_path'])
-            except:
-                logger.warning("FastText not available, using mock")
-                self.embedders['fasttext'] = MockEmbedder(300, "fasttext")
-        
-        # Add mock embedders if no real ones available
+            self.embedders['sentence_transformer'] = SentenceTransformerEmbedder('multilingual')
+        if self.config['fasttext']['enabled']:
+            if not self.config['fasttext']['model_path']:
+                raise ValueError("A FastText model path is required")
+            self.embedders['fasttext'] = FastTextEmbedder(self.config['fasttext']['model_path'])
         if not self.embedders:
-            logger.warning("No embedders available, using mock ParsBERT")
-            self.embedders['parsbert_base'] = MockEmbedder(768, "parsbert_base")
-        
+            raise RuntimeError("No embedding model available. Check your configuration and dependencies.")
+
         self.is_initialized = True
         logger.info(f"✅ Initialized {len(self.embedders)} embedders: {list(self.embedders.keys())}")
     
@@ -358,11 +323,8 @@ class MultiModelEmbeddingPipeline:
                 all_embeddings[embedder_name] = embeddings
                 logger.info(f"✅ {embedder_name}: {embeddings.shape}")
             except Exception as e:
-                logger.error(f"❌ {embedder_name} failed: {e}")
-                # Use mock as fallback
-                mock_embedder = MockEmbedder(768, embedder_name)
-                all_embeddings[embedder_name] = mock_embedder.extract_embeddings(texts)
-        
+                raise RuntimeError(f"{embedder_name} extraction failed") from e
+
         return all_embeddings
     
     def combine_embeddings(self, all_embeddings: Dict[str, np.ndarray],
